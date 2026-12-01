@@ -1,0 +1,29 @@
+# Vocabulario personalizado para Amazon Transcribe (es-US).
+# Una frase por línea. En frases de varias palabras, separá con guiones (Step-Functions).
+# En siglas, separá las letras con puntos (M.C.P.).
+Kiro
+Claude
+Bedrock
+Amazon-Bedrock
+Step-Functions
+Lambda
+Playwright
+Cursor
+Copilot
+GitHub
+Skill
+Skills
+Hook
+Hooks
+post-hook
+pre-hook
+prompt
+prompts
+eslint
+prettier
+Strands
+Nerdearla
+M.C.P.
+L.L.M.
+A.W.S.
+Student-Builder-Group

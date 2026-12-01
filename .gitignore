@@ -1,0 +1,14 @@
+.venv/
+cdk.out/
+__pycache__/
+*.pyc
+.pytest_cache/
+layers/build/
+resultados/
+grabaciones/
+*.mp4
+*.m4a
+*.mov
+*.mp3
+*.wav
+.DS_Store

@@ -1,0 +1,2 @@
+anthropic[bedrock]==2.10.0
+pydantic==2.14.3
