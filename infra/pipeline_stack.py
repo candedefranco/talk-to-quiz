@@ -151,6 +151,7 @@ class PipelineStack(Stack):
             },
         )
         bucket.grant_read(examen, "chunks/*")
+        bucket.grant_read(examen, "extractions/*")
         for prefijo in ("published-materials/*", "reports/*", "metrics/*"):
             bucket.grant_put(examen, prefijo)
         examen.add_to_role_policy(claude_en_bedrock)

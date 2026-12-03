@@ -11,6 +11,7 @@ Playwright
 Cursor
 Copilot
 GitHub
+Steering
 Skill
 Skills
 Hook

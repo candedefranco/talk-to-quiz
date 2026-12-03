@@ -52,13 +52,15 @@ def guardar_json(bucket: str, key: str, datos) -> None:
     guardar_texto(bucket, key, json.dumps(datos, ensure_ascii=False, indent=2), "application/json")
 
 
-def registrar_uso(bucket: str, job: str, etapa: str, respuesta, extra: dict | None = None) -> dict:
-    """Guarda los tokens de cada llamada al modelo, para calcular el costo por charla."""
+def registrar_uso(bucket: str, job: str, etapa: str, respuestas, extra: dict | None = None) -> dict:
+    """Guarda los tokens de una etapa (una o varias llamadas al modelo), para calcular el costo por charla."""
+    if not isinstance(respuestas, list):
+        respuestas = [respuestas]
     uso = {
         "etapa": etapa,
-        "modelo": os.environ.get("MODELO", respuesta.model),
-        "input_tokens": respuesta.usage.input_tokens,
-        "output_tokens": respuesta.usage.output_tokens,
+        "modelo": os.environ.get("MODELO", respuestas[0].model),
+        "input_tokens": sum(r.usage.input_tokens for r in respuestas),
+        "output_tokens": sum(r.usage.output_tokens for r in respuestas),
         **(extra or {}),
     }
     guardar_json(bucket, f"metrics/{job}/{etapa}.json", uso)

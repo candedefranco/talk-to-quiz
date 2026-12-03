@@ -43,6 +43,19 @@ def historial(arn: str) -> list[dict]:
             return eventos
 
 
+def segundos_activos(eventos: list[dict]) -> float:
+    """Tiempo que la ejecución estuvo corriendo. Si falló y se relanzó con redrive,
+    no cuenta el tiempo que estuvo parada entre la falla y el relanzamiento."""
+    total, desde = 0.0, None
+    for e in eventos:
+        if e["type"] in ("ExecutionStarted", "ExecutionRedriven"):
+            desde = e["timestamp"]
+        elif e["type"] in ("ExecutionSucceeded", "ExecutionFailed", "ExecutionTimedOut", "ExecutionAborted") and desde:
+            total += (e["timestamp"] - desde).total_seconds()
+            desde = None
+    return total
+
+
 def leer_json(bucket: str, key: str):
     return json.loads(s3.get_object(Bucket=bucket, Key=key)["Body"].read())
 
@@ -104,7 +117,7 @@ def main() -> None:
     print(f"| Palabras transcriptas | {len(transcript['results']['transcripts'][0]['transcript'].split())} |")
     print(f"| Bloques | {salida['bloques']['bloques']} |")
     print(f"| Tiempo de Transcribe | {minutos(segundos_transcribe)} ({consultas} consultas de estado) |")
-    print(f"| Tiempo total del pipeline | {minutos((ejecucion['stopDate'] - ejecucion['startDate']).total_seconds())} |")
+    print(f"| Tiempo total del pipeline | {minutos(segundos_activos(eventos))} |")
     for modelo, (entrada, salida_tokens) in tokens.items():
         print(f"| Tokens {modelo} | {entrada:,} de entrada / {salida_tokens:,} de salida |")
     print(
@@ -115,6 +128,10 @@ def main() -> None:
         f"| Preguntas | {examen.get('generadas', '?')} generadas, {examen.get('aceptadas', '?')} aceptadas, "
         f"{examen.get('descartadas', '?')} descartadas |"
     )
+
+    if "cobertura" in examen:
+        cubiertos = sum(1 for n in examen["cobertura"] if n)
+        print(f"| Bloques con preguntas | {cubiertos} de {len(examen['cobertura'])} (por bloque: {examen['cobertura']}) |")
 
     descartadas = leer_json(bucket, f"reports/{job}/examen-descartadas.json")
     if descartadas:
