@@ -10,7 +10,7 @@ import math
 
 import boto3
 
-STACK = "CharlaAExamen"
+STACK = "TalkToQuiz"
 
 # Precios en USD. Verificá los vigentes para tu región en las páginas de precios de
 # Amazon Transcribe y Amazon Bedrock: los de Claude en Bedrock pueden no coincidir

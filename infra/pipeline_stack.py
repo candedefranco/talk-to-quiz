@@ -54,7 +54,7 @@ class PipelineStack(Stack):
         guardrail = bedrock.CfnGuardrail(
             self,
             "Grounding",
-            name="charla-a-examen-grounding",
+            name="talk-to-quiz-grounding",
             description="Descarta preguntas del examen que no estén fundamentadas en la charla.",
             blocked_input_messaging="Entrada bloqueada por el guardrail.",
             blocked_outputs_messaging="Pregunta sin fundamento en la charla.",
@@ -215,7 +215,7 @@ class PipelineStack(Stack):
         maquina = sfn.StateMachine(
             self,
             "Pipeline",
-            state_machine_name="charla-a-examen",
+            state_machine_name="talk-to-quiz",
             definition_body=sfn.DefinitionBody.from_chainable(definicion),
             timeout=Duration.hours(3),
         )

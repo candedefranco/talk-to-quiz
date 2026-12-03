@@ -83,7 +83,7 @@ npx aws-cdk@2.1148.1 deploy
    avconvert --preset PresetAppleM4A --source mi-charla.mp4 --output mi-charla.m4a
    ```
 
-2. Seguí la ejecución en la consola de Step Functions (máquina `charla-a-examen`).
+2. Seguí la ejecución en la consola de Step Functions (máquina `talk-to-quiz`).
 3. Descargá los materiales:
 
    ```bash
