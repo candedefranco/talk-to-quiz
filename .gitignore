@@ -12,3 +12,4 @@ grabaciones/
 *.mp3
 *.wav
 .DS_Store
+cdk-outputs.json
