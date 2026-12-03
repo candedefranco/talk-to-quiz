@@ -16,9 +16,9 @@ STACK = "CharlaAExamen"
 # Amazon Transcribe y Amazon Bedrock: los de Claude en Bedrock pueden no coincidir
 # con los de la API de Anthropic.
 PRECIO_TRANSCRIBE_POR_MINUTO = 0.024
-PRECIO_POR_MILLON_DE_TOKENS = {  # (entrada, salida)
-    "anthropic.claude-haiku-5-5": (0.10, 0.50),
-    "anthropic.claude-sonnet-5-5": (2.00, 10.00),
+PRECIO_POR_MILLON_DE_TOKENS = {  # (entrada, salida), perfiles regionales "us."
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": (1.10, 5.50),
+    "us.anthropic.claude-sonnet-4-6": (3.30, 16.50),
 }
 PRECIO_GROUNDING_POR_1000_UNIDADES = 0.10  # una unidad de texto = hasta 1000 caracteres
 

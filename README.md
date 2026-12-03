@@ -37,9 +37,18 @@ S3 (published-materials/<job>/): apunte.md, examen.md, examen.json
 
 ## Requisitos
 
-- Una cuenta de AWS con acceso a Claude en Amazon Bedrock (Haiku 5.5 y Sonnet 5.5) en tu región. Probado en `us-east-2`.
+- Una cuenta de AWS con acceso a Claude Haiku 4.5 y Claude Sonnet 4.6 en Amazon Bedrock. Probado en `us-east-2`; ver [Acceso a Claude en Bedrock](#acceso-a-claude-en-bedrock).
 - AWS CLI configurado con credenciales.
 - Python 3.13 y Node.js (para el CLI de CDK, que se usa con `npx`).
+
+## Acceso a Claude en Bedrock
+
+En una cuenta nueva, antes de la primera llamada:
+
+- **Formulario de caso de uso de Anthropic.** Se completa una sola vez por cuenta, desde la consola de Bedrock (al abrir un modelo de Anthropic) o con `aws bedrock put-use-case-for-model-access`. Sin eso, Bedrock responde *"Model use case details have not been submitted for this account"*. Después hay que esperar unos 15 minutos.
+- **Cuotas.** Fijate en Service Quotas que la cuota de tokens por minuto del modelo no esté en 0. En la cuenta donde lo probé, todos los Claude desde la 4.7 en adelante venían con cuota 0, y el error no lo dice: el endpoint nuevo de Bedrock responde *"The model ... does not exist"* y Converse *"is not available for this account"*. Por eso el pipeline usa Haiku 4.5 y Sonnet 4.6.
+
+Si tu cuenta tiene cuota para Claude 4.7 o posterior, podés cambiar los modelos en `cdk.json` y subir `anthropic` a 2.x. Con modelos anteriores a 4.7 tiene que quedarse en 1.x (ver `requirements-lambda.txt`).
 
 ## Puesta en marcha
 
@@ -95,8 +104,8 @@ En `cdk.json`, dentro de `context`:
 |---|---|---|
 | `idiomaTranscripcion` | `es-US` | Variante de español para Transcribe. |
 | `vocabulario` | `aws-tech-events-vocab` | Vocabulario personalizado (vacío para no usar ninguno). |
-| `modeloExtraccion` | `anthropic.claude-haiku-5-5` | Modelo que extrae los conceptos de cada bloque. |
-| `modeloRedaccion` | `anthropic.claude-sonnet-5-5` | Modelo que redacta el apunte y el examen. |
+| `modeloExtraccion` | `us.anthropic.claude-haiku-4-5-20251001-v1:0` | Modelo que extrae los conceptos de cada bloque. |
+| `modeloRedaccion` | `us.anthropic.claude-sonnet-4-6` | Modelo que redacta el apunte y el examen. |
 | `cantidadPreguntas` | `15` | Cuántas preguntas se le piden al modelo. |
 | `umbralGrounding` | `0.75` | Puntaje mínimo de fundamentación para aceptar una pregunta. |
 

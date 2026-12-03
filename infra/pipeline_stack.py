@@ -27,7 +27,6 @@ ERRORES_REINTENTABLES = [
     "OverloadedError",
     "ServiceUnavailableError",
     "InternalServerError",
-    "GatewayTimeoutError",
     "APITimeoutError",
     "APIConnectionError",
 ]
@@ -101,9 +100,14 @@ class PipelineStack(Stack):
                 ),
             )
 
-        # Claude en Bedrock (cliente AnthropicBedrockMantle) pide bedrock-mantle:CreateInference,
-        # no bedrock:InvokeModel. TODO: acotar el recurso a los ARN de los modelos.
-        claude_en_bedrock = iam.PolicyStatement(actions=["bedrock-mantle:CreateInference"], resources=["*"])
+        # Los modelos se llaman por perfil de inferencia entre regiones (us.anthropic...): el rol
+        # necesita permiso sobre el perfil y sobre el modelo base en cada región a la que enruta.
+        perfiles = sorted({ctx("modeloExtraccion"), ctx("modeloRedaccion")})
+        claude_en_bedrock = iam.PolicyStatement(
+            actions=["bedrock:InvokeModel"],
+            resources=[f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/{p}" for p in perfiles]
+            + [f"arn:aws:bedrock:*::foundation-model/{p.split('.', 1)[1]}" for p in perfiles],
+        )
 
         iniciar = funcion(
             "IniciarTranscripcion",

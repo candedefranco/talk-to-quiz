@@ -1,21 +1,22 @@
 """Utilidades compartidas por las Lambdas del pipeline."""
 
 import json
+import os
 
 import boto3
-from anthropic import AnthropicBedrockMantle
+from anthropic import AnthropicBedrock
 
 s3 = boto3.client("s3")
 
 _claude = None
 
 
-def claude() -> AnthropicBedrockMantle:
-    """Cliente de Claude en Amazon Bedrock. Toma la región y las credenciales de la Lambda."""
+def claude() -> AnthropicBedrock:
+    """Cliente de Claude en Amazon Bedrock (InvokeModel). Toma la región y las credenciales de la Lambda."""
     global _claude
     if _claude is None:
         # Los reintentos los maneja Step Functions: el SDK no reintenta por su cuenta.
-        _claude = AnthropicBedrockMantle(max_retries=0, timeout=600)
+        _claude = AnthropicBedrock(aws_region=os.environ["AWS_REGION"], max_retries=0, timeout=600)
     return _claude
 
 
@@ -55,7 +56,7 @@ def registrar_uso(bucket: str, job: str, etapa: str, respuesta, extra: dict | No
     """Guarda los tokens de cada llamada al modelo, para calcular el costo por charla."""
     uso = {
         "etapa": etapa,
-        "modelo": respuesta.model,
+        "modelo": os.environ.get("MODELO", respuesta.model),
         "input_tokens": respuesta.usage.input_tokens,
         "output_tokens": respuesta.usage.output_tokens,
         **(extra or {}),

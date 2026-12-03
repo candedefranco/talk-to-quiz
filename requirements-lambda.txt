@@ -1,2 +1,4 @@
-anthropic[bedrock]==2.10.0
+# anthropic 2.x manda la versión de API 2026-10-21, que Bedrock acepta solo para Claude 4.7 en adelante.
+# Para Sonnet 4.6 y Haiku 4.5 hay que quedarse en 1.x.
+anthropic[bedrock]==1.17.0
 pydantic==2.14.3
